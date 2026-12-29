@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Тихий этаж — хоррор новелла</title>
+  <style>
+    :root{--ink:#d9d7ce;--red:#9f3f3f;--panel:rgba(9,10,10,.88)}
+    *{box-sizing:border-box} html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#090a09;color:var(--ink);font-family:"Palatino Linotype","Book Antiqua",Georgia,serif}
+    body:before{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(circle at 50% 43%,transparent 0 15%,rgba(0,0,0,.18) 43%,rgba(0,0,0,.88) 88%);z-index:5}
+    #grain{position:fixed;inset:-50%;z-index:6;opacity:.055;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");animation:grain .18s steps(2) infinite}
+    @keyframes grain{0%{transform:translate(2%,1%)}25%{transform:translate(-3%,2%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-1%,-3%)}100%{transform:translate(2%,1%)}}
+    #game{position:relative;width:100%;height:100%;overflow:hidden;background:#111}
+    .scene{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}.scene.active{opacity:1}
+    #scene-hall{background:linear-gradient(90deg,rgba(0,0,0,.8),transparent 38%,rgba(0,0,0,.72)),linear-gradient(180deg,#1c1d1b 0 63%,#080909 63%),linear-gradient(145deg,#181917 0 45%,#252723 45% 46%,#10110f 46%)}
+    #scene-hall:before{content:"";position:absolute;left:7%;right:7%;top:12%;height:51%;border:2px solid #0b0c0b;background:repeating-linear-gradient(90deg,transparent 0 17%,rgba(4,5,4,.75) 17.2% 17.7%,transparent 18% 32%),linear-gradient(90deg,#242623,#363832 48%,#161816)}
+    #scene-hall:after{content:"";position:absolute;width:12%;height:36%;right:21%;top:27%;background:linear-gradient(90deg,#050606 0 48%,#191a18 49% 51%,#050606 52%);box-shadow:0 0 36px #9cae9c33}
+    #scene-room{background:radial-gradient(circle at 67% 44%,rgba(168,178,151,.13),transparent 20%),linear-gradient(180deg,#1d211f 0 72%,#090909 72%),repeating-linear-gradient(90deg,#171917 0 11.8%,#252724 12% 12.3%,#171917 12.5% 25%)}
+    #scene-room:before{content:"";position:absolute;left:11%;top:18%;width:32%;height:42%;border:10px solid #0a0b0a;background:linear-gradient(135deg,#29302c,#101210);box-shadow:28px 20px 60px #000}
+    #scene-room:after{content:"";position:absolute;right:15%;bottom:21%;width:29%;height:8%;background:#080908;box-shadow:-2px -44px 0 -24px #252723,0 -28px 50px #7a806c11}
+    #scene-door{background:radial-gradient(ellipse at 50% 37%,#3d3d34 0 5%,transparent 28%),linear-gradient(90deg,#080909,#1c1e1b 20%,#0c0d0c 50%,#20221f 80%,#080909),linear-gradient(180deg,transparent 0 70%,#050505 70%)}
+    #scene-door:before{content:"";position:absolute;left:50%;top:16%;width:24%;height:55%;transform:translateX(-50%);border:12px solid #181915;background:#090a09;box-shadow:0 0 0 3px #33342f,0 26px 60px #000}
+    #scene-door:after{content:"";position:absolute;left:63%;top:43%;width:10px;height:10px;border-radius:50%;background:#777563;box-shadow:0 0 12px #aaa68a}
+    #scene-ending{background:radial-gradient(ellipse at 50% 55%,#8e7d69 0 2%,#3d3a33 3%,#181916 17%,#080909 55%),#080909}
+    #scene-ending:before{content:"";position:absolute;left:50%;top:22%;width:min(38vw,270px);aspect-ratio:.62;transform:translateX(-50%);border-radius:48% 48% 38% 38%;background:linear-gradient(135deg,#111 0 46%,#25251f 47%,#090909 74%);filter:blur(.4px);box-shadow:0 0 70px #b0a78c1a}
+    .flash{animation:flash .18s ease}@keyframes flash{0%,100%{filter:none}50%{filter:brightness(3) grayscale(1)}}
+    #ui{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+    #topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) 24px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#aaa99f;opacity:.85}
+    #progress{display:flex;gap:5px}.dot{width:24px;height:2px;background:#41433f}.dot.on{background:#a6a49a}.dot.danger{background:#8d3535}
+    #speaker{height:37px;margin:0 4.5% 0;padding:9px 18px 0;background:linear-gradient(90deg,rgba(8,8,8,.92),rgba(8,8,8,.62),transparent);font-size:12px;text-transform:uppercase;letter-spacing:.28em;color:#aaa99f;pointer-events:auto}
+    #dialogue{min-height:188px;margin:0 3.5% max(28px,env(safe-area-inset-bottom));padding:29px 42px 24px;background:var(--panel);border:1px solid rgba(190,190,176,.12);box-shadow:0 12px 40px #000;pointer-events:auto;cursor:pointer;position:relative}
+    #dialogue:after{content:"";position:absolute;right:26px;bottom:20px;width:7px;height:7px;border-right:1px solid #aaa99f;border-bottom:1px solid #aaa99f;transform:rotate(45deg);animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.2;transform:rotate(45deg) translate(3px,3px)}}
+    #text{font-size:clamp(19px,2.1vw,25px);line-height:1.55;max-width:900px;text-shadow:0 1px 2px #000}
+    #choices{display:flex;flex-direction:column;gap:9px;margin-top:17px}button.choice{border:1px solid #74766e55;background:rgba(25,26,24,.92);color:#dfded4;font-family:inherit;font-size:17px;text-align:left;padding:13px 16px;cursor:pointer;transition:.2s}button.choice:hover,button.choice:focus{background:#aaa99f;color:#111;border-color:#aaa99f;outline:none}
+    #menu{position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,rgba(35,37,34,.42),rgba(4,5,4,.96) 70%),#090a09;text-align:center}
+    #menu.hidden{display:none}.title{font-size:clamp(52px,9vw,112px);line-height:.82;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 8px 30px #000}.subtitle{margin:20px 0 44px;color:#8e9087;font-size:12px;text-transform:uppercase;letter-spacing:.55em}.start{border:1px solid #77796f;background:transparent;color:#d4d3c9;padding:15px 35px;font-family:inherit;font-size:15px;text-transform:uppercase;letter-spacing:.24em;cursor:pointer}.start:hover{background:#d4d3c9;color:#111}
+    #saves{position:absolute;right:24px;top:64px;z-index:15}
+    .iconbtn{border:0;background:transparent;color:#97988f;font-family:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:8px}
+    @media(max-width:700px){#topbar{padding-left:14px;padding-right:14px}.dot{width:13px}#dialogue{margin:0 8px max(8px,env(safe-area-inset-bottom));min-height:190px;padding:22px 20px 22px}#speaker{margin-left:8px;height:31px}.title{line-height:.95}.subtitle{letter-spacing:.35em}#text{font-size:18px}#scene-hall:before{left:-5%;right:-5%}#scene-door:before{width:38%}}
+  </style>
+</head>
+<body>
+<div id="game">
+  <div id="scene-hall" class="scene active"></div><div id="scene-room" class="scene"></div><div id="scene-door" class="scene"></div><div id="scene-ending" class="scene"></div>
+  <div id="menu"><div><div class="title">Тихий<br>этаж</div><div class="subtitle">История без исхода</div><button class="start" id="start">Начать рассказ</button></div></div>
+  <div id="ui">
+    <div id="topbar"><div id="location">Корпус 11 · 03:17</div><div id="progress"></div></div>
+    <div id="saves"><button class="iconbtn" id="save">Сохранить</button><button class="iconbtn" id="load">Загрузить</button></div>
+    <div id="speaker"></div><div id="dialogue"><div id="text"></div><div id="choices"></div></div>
+  </div>
+  <div id="grain"></div>
+</div>
+<script>
+const scenes={hall:'scene-hall',room:'scene-room',door:'scene-door',ending:'scene-ending'};
+const story={
+ start:{scene:'hall',loc:'Корпус 11 · 03:17',speaker:'',text:'Лифт остановился между этажами. Дверь открылась на одну из старых больничных частей, где свет не горел уже двадцать лет.',next:'wake'},
+ wake:{scene:'hall',loc:'Корпус 11 · 03:18',speaker:'Голос в динамике',text:'«Пациент Анна. Ваша процедура началась. Пожалуйста, не покидайте шестую палату».',next:'a1'},
+ a1:{scene:'hall',loc:'Северный коридор',speaker:'Ты',text:'Телефон показывает тридцать секунд отлива заряда. На стене написано крупно: «ЧЕМ БЛИЖЕ ПРАВДА, ТЕМ ТИШЕ ГОЛОС».',choices:[['Идти к шестой палате','room'],['Вернуться к лифту','lift']]},
+ lift:{scene:'hall',loc:'Лифт · 03:19',speaker:'Ты',text:'Лифт закрыт. Внутри лежит ключ-карта, мокрая и тёплая, как будто только что вытащенная из воды.',choices:[['Взять карту','takecard'],['Оставить и идти дальше','room']]},
+ takecard:{scene:'hall',loc:'Лифт · 03:19',speaker:'Ты',text:'На обратной стороне карты написано твоё имя — но в графе «смерть» стоит вчерашняя дата.',next:'room',set:{card:true}},
+ room:{scene:'room',loc:'Шестая палата',speaker:'Ты',text:'В палате нет кровати. Только зеркало и стул напротив него. Зеркало запотевает с внутренней стороны.',choices:[['Посмотреть в зеркало','mirror'],['Сесть на стул','chair']]},
+ mirror:{scene:'room',loc:'Шестая палата',speaker:'Ты',text:'В отражении сидит человек. Тот же стул. Та же палатная рубашка. Он медленно поднимает руку и указывает на дверь.',next:'door',set:{mirror:true}},
+ chair:{scene:'room',loc:'Шестая палата',speaker:'Ты',text:'Под сиденьем лежит кассетный диктофон. После нажатия «пуск» слышен твой голос: «Я помню, как меня сюда привели. Я сама нажала на кнопку».',next:'door',set:{tape:true}},
+ door:{scene:'door',loc:'Тёмная лестница',speaker:'Незнакомка',text:'— Не слушай записи, — говорит она из темноты. — Помнишь ли ты, кто сегодня дежурил?\nВ руке у незнакомки — ключ от крыши.',choices:[['Попросить ключ','askkey'],['Лечь на пол и притвориться мёртвым','fake']]},
+ askkey:{scene:'door',loc:'Тёмная лестница',speaker:'Незнакомка',text:'— Ключи не открывают выходы. Но ты можешь выбрать, кем тебе казаться по ту сторону двери.',choices:[['Спросить: «Я человек?»','truth'],['Сказать: «Я хочу уйти»','escape']]},
+ fake:{scene:'door',loc:'Тёмная лестница',speaker:'Незнакомка',text:'— Хорошо притворяешься, — смеётся незнакомка. — Слишком хорошо. Она прижимает пальцы к твоему запястью.',next:'truth'},
+ truth:{scene:'ending',loc:'Предел корпуса',speaker:'Голос',text:'Осознание приходит тихо: корпус не пытается удержать тебя. Он пытается помочь тебе вспомнить, кто проводил с тобой эксперименты.',choices:[['Признать правду','endingTruth'],['Прервать воспоминание','endingLoop']]},
+ escape:{scene:'door',loc:'Лестница на крышу',speaker:'Ты',text:'Незнакомка отдаёт ключ. За спиной слышится шаг — медленный, тяжёлый. Перед тобой три двери: одна ведёт наружу, одна в архив, третья снова в палату.',choices:[['Дверь на улицу','endingFree'],['Дверь в архив','endingTruth']]},
+ endingTruth:{scene:'ending',loc:'Архив памяти',speaker:'Финал',text:'Ты открываешь глаза и видишь стоящих вокруг людей в масках. Один снимает маску. Это ты. На этот раз — живая. Все камеры начинают записывать одновременно.',ending:'ПРАВДА УБИВАЕТ ТЕЛЕФОННЫЙ СОН',title:'Истина'},
+ endingFree:{scene:'ending',loc:'Рассвет',speaker:'Финал',text:'На крыше поднимается ветер. Солнечный свет режет глаза. Внизу город ещё не проснулся. Ты уходишь, не оглядываясь — но в кармане играет твой голос.',ending:'ВЫХОД БЫЛ НЕ ВМЕСТО СОГЛАСИЯ',title:'Сквозняк'},
+ endingLoop:{scene:'ending',loc:'Шестая палата · 03:17',speaker:'Финал',text:'Лифт снова остановился между этажами. Дверь открылась. На стене уже написано: «ЧЕМ БЛИЖЕ ПРАВДА, ТЕМ ТИШЕ ГОЛОС».',ending:'ПЕТЛЯ НАЧИНАЕТСЯ ЗАНОВО',title:'Повтор'}
+};
+let state={node:'start',card:false,mirror:false,tape:false}; let typing=false, typeTimer=null;
+const $=s=>document.querySelector(s), text=$('#text'), choices=$('#choices'), speaker=$('#speaker'), dialogue=$('#dialogue');
+function setScene(name){document.queryAll?.();document.querySelectorAll('.scene').forEach(e=>e.classList.toggle('active',e.id===scenes[name]))}
+function dots(){const el=$('#progress');el.innerHTML='';['room','truth','door','ending'].forEach((x,i)=>{let d=document.createElement('i');d.className='dot'+(i<(['hall','lift','room','door','ending'].indexOf(state.node)?1:0)?' on':'');el.appendChild(d)})}
+function typewrite(s){clearInterval(typeTimer);text.textContent='';typing=true;let i=0;typeTimer=setInterval(()=>{text.textContent=s.slice(0,++i);if(i>=s.length){clearInterval(typeTimer);typing=false}},9)}
+function go(id){if(typing){clearInterval(typeTimer);typing=false;text.textContent=story[state.node]?.text||'';return}if(!story[id])return;state.node=id;const n=story[id];setScene(n.scene);$('#location').textContent=n.loc||'';speaker.textContent=n.speaker||'';choices.innerHTML='';if(n.set)Object.assign(state,n.set);if(n.choices){typewrite(n.text);n.choices.forEach(([label,target])=>{let b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=e=>{e.stopPropagation();go(target)};choices.appendChild(b)})}else if(n.ending){typewrite(n.text);setTimeout(()=>{choices.innerHTML=`<button class="choice" onclick="restart()">${n.title==='Повтор'?'Вернуться к началу':'Начать заново'}</button>`},600); $('#location').textContent=n.ending}else if(n.next){typewrite(n.text);setTimeout(()=>dialogue.dataset.ready=n.next,100)}
+ dots();}
+dialogue.onclick=()=>{if(typing){clearInterval(typeTimer);typing=false;text.text=story[state.node]?.text;return}if(dialogue.dataset.ready){let next=dialogue.dataset.ready;delete dialogue.dataset.ready;go(next)}};
+$('#start').onclick=()=>{$('#menu').classList.add('hidden');go('start')};
+$('#save').onclick=()=>{localStorage.setItem('quietFloorSave',JSON.stringify(state));$('#save').textContent='Сохранено'};
+$('#load').onclick=()=>{try{const s=JSON.parse(localStorage.getItem('quietFloorSave'));if(s){state=s;go(state.node)}}catch(e){}};
+function restart(){state={node:'start',card:false,mirror:false,tape:false};$('#menu').classList.remove('hidden');$('#text').textContent='';choices.innerHTML='';speaker.textContent=''}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')dialogue.click();if(e.key==='Escape')restart()});
+</script>
+</body>
+</html>
