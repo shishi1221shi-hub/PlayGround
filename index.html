@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Midnight on the 23rd</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" class="game">
+    <div class="grain"></div>
+    <header class="topbar">
+      <button id="backBtn" class="icon-btn" aria-label="Back">‹</button>
+      <div class="location"><span id="chapterNum">CHAPTER I</span><b id="locationName">THE LAST TRAIN</b></div>
+      <div class="top-actions">
+        <button id="historyBtn" class="text-btn">LOG</button>
+        <button id="settingsBtn" class="icon-btn" aria-label="Settings">•••</button>
+      </div>
+    </header>
+
+    <section id="scene" class="scene" aria-live="polite">
+      <div class="moon"></div>
+      <div class="window window-a"></div><div class="window window-b"></div>
+      <div class="city"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="seat seat-left"></div><div class="seat seat-right"></div>
+      <div id="character" class="character">
+        <div class="hair back"></div>
+        <div class="neck"></div>
+        <div class="coat"></div>
+        <div class="face"><div class="brow left"></div><div class="brow right"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="mouth"></div></div>
+        <div class="hair front"></div>
+      </div>
+    </section>
+
+    <section id="dialogue" class="dialogue">
+      <div id="speaker" class="speaker">ELENA VALE</div>
+      <p id="text" class="text"></p>
+      <div id="choices" class="choices"></div>
+      <div class="dialogue-footer">
+        <button id="autoBtn" class="text-btn">AUTO</button>
+        <button id="saveBtn" class="text-btn">SAVE</button>
+        <button id="nextBtn" class="next" aria-label="Continue"><span></span></button>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" aria-hidden="true">
+      <button id="closePanel" class="panel-close">×</button>
+      <h2 id="panelTitle">Scene Log</h2>
+      <div id="panelContent"></div>
+    </aside>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
